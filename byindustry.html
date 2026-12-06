@@ -1,1 +1,121 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Industry | Martha, My Way</title>
+<meta name="description" content="Explore Martha’s creative studio by industry, from makeup and fashion to technology, home and travel.">
+<link rel="canonical" href="https://studio.marthakoroma.com/byindustry.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#4a0a15;color:#fff2cf;font:16px Georgia,serif}
+main{position:relative;isolation:isolate;height:100dvh;min-height:320px;overflow:hidden;--scene:url(assets/room-desktop.PNG)}
+main:before{content:'';position:absolute;inset:-30px;background:linear-gradient(#40100050,#31000abc),var(--scene) center/cover;filter:blur(24px);z-index:-1}
+.room{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,200dvh);height:min(100%,73vw);background:var(--scene) center/100% 100% no-repeat;box-shadow:0 0 45px #34081355}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;min-height:44px}
+button,a.top{background:linear-gradient(#901629,#510414);border:1.5px solid #ffdc86;border-radius:40px;padding:0 .9em;box-shadow:0 3px 9px #31040060}
+button:hover,a.top:hover{background:#a11932}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.top{position:absolute;top:12px;display:flex;align-items:center;z-index:3;font-size:15px}
+a.top{left:3%}#list{right:3%}
+header{position:absolute;left:24%;top:5%;text-align:center;transform:translateX(-50%);color:#620819;text-shadow:0 1px 5px #ffdfab}
+small{font:bold clamp(9px,1vw,16px) Georgia;letter-spacing:.24em}
+h1{margin:0;font:italic bold clamp(30px,4.6vw,92px)/1 Georgia}
+.pin,.hit,.line{position:absolute;transform:translate(-50%,-50%)}
+.pin{display:flex;align-items:center;gap:.45em;font-size:clamp(14px,1.45vw,30px);padding:.42em .78em;white-space:nowrap;z-index:2}
+.pin:after{content:'›';color:#ffdc86;font-size:1.2em}
+svg{width:1.28em;height:1.28em;stroke:#ffdf9d;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hit,.hit:hover{background:none;border:0;box-shadow:none;width:max(44px,8%);height:12%;z-index:1}
+.line{background:#ffedbe;height:2px;transform-origin:left;box-shadow:0 1px 4px #572300;pointer-events:none}
+.line:before{content:'';position:absolute;border-radius:50%;width:10px;height:10px;left:-5px;top:-4px;background:#fff2bc;box-shadow:0 1px 5px #713502}
+dialog{width:min(92vw,440px);max-height:88dvh;border:2px solid #dfae5b;background:#fff6e5;color:#610c20;border-radius:22px;padding:24px}
+dialog::backdrop{background:#26000dbb}
+dialog button{color:#fff2cf}
+dialog a{display:block;padding:12px 0;text-decoration:underline}
+dialog h2{margin:8px 0 18px}
+dialog p{font:16px/1.5 system-ui}
+li{padding:10px 0}
+#choices button{width:100%;margin:4px 0}
+dialog :focus-visible{outline-color:#ad7224}
+@media(orientation:portrait){
+main{--scene:url(assets/room-mobile.PNG);min-height:550px}
+.room{width:min(100%,77dvh);height:min(100%,215vw)}
+header{left:50%;top:10%;width:100%}
+h1{font-size:clamp(34px,9vw,64px)}
+.pin{font-size:clamp(13px,3.65vw,22px);padding:.38em .59em;gap:.32em}
+}
+@media(orientation:landscape) and (max-height:620px){
+header{left:44%;top:3%}h1{font-size:clamp(21px,4vw,36px)}small{display:none}.pin{font-size:13px;padding:.3em .55em}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="index.html">‹ Home</a>
+<button class="top" id="list">☰ List view</button>
+<div class="room">
+<header><small>MARTHA, MY WAY</small><h1>By Industry</h1></header>
+</div>
+</main>
+<dialog aria-labelledby="title">
+<button id="back">‹ Back</button>
+<h2 id="title"></h2>
+<div id="choices"></div>
+<a id="mail">Request Rate Card</a>
+</dialog>
+<script>
+// Coordinates are percentages: label centre, then object centre.
+const data=[
+['Makeup','M10 10V5l4-3v8M8 10h8v12H8zM8 15h8',[85,60,80,51],[79,61,81,51],['Storytelling & Brand Shoutouts','Tutorials','Comparisons','Before & After']],
+['Wigs & Hair','M9 21C1 20 4 16 5 10a7 7 0 0 1 14 0q0 6 3 8l-7 3M9 16q-4-6 3-9 6 5 3 9',[17,23,7,36],[24,28,7,40],['Unboxing','Before & After','Wig Installation Tutorials','Authentic & Natural UGC']],
+['Fashion','M10 6a2 2 0 1 1 2 2v3L2 18v1h20v-1l-10-7',[49,32,50,45],[50,38,51,46],['Unboxing','Creative Cinematic Commercials (CCC)','Luxury on a Budget (LOB)','Photo Carousels']],
+['Tech','M2 7h5l2-3h6l2 3h5v13H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',[82,26,78,38],[82,31,80,42],['Problem & Solution','AI-Assisted Creative Production','Interactive Digital Experiences','Neurodivergent-Led Content']],
+['Home & Living','M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9',[32,61,21,67],[26,55,19,61],['DIY','Problem & Solution','Aesthetic Videos','POV & Relatable Comedy']],
+['Travel','M2 11l8-1 1-7q1-2 2 0l1 7 8 2v2l-8-1-1 6 3 2H8l3-2-1-6-8 1z',[31,84,18,88],[44,78,17,79],['Reviews','Vlogs & Everyday Integration','Neurodivergent-Led Content','Where To & Travel Tips']]
+];
+const $=s=>document.querySelector(s),room=$('.room'),panel=$('dialog'),choices=$('#choices');
+let fromList=false;
+function show(item){
+ choices.replaceChildren();
+ $('#title').textContent=item?item[0]:'Browse by industry';
+ $('#mail').href='mailto:collabs.marthamyway@gmail.com?subject='+encodeURIComponent(item?item[0]+' collaboration':'Rate card request');
+ $('#mail').textContent=item?'Enquire about '+item[0]:'Request Rate Card';
+ if(item){
+  const ul=document.createElement('ul');
+  for(const name of item[4]){const li=document.createElement('li');li.textContent=name;ul.append(li)}
+  choices.innerHTML='<p>Planned collection · Samples coming soon</p>';
+  choices.append(ul);
+ }else{
+  for(const row of data){
+   const b=document.createElement('button');b.textContent=row[0];b.onclick=()=>{fromList=true;show(row)};choices.append(b)
+  }
+ }
+ if(!panel.open)panel.showModal();
+ $('#back').focus();panel.scrollTop=0
+}
+$('#back').onclick=()=>{if(fromList){fromList=false;show()}else panel.close()};
+panel.onclose=()=>fromList=false;
+$('#list').onclick=()=>show();
+const pins=data.map(row=>{
+ const b=document.createElement('button'),hit=document.createElement('button'),line=document.createElement('span');
+ b.className='pin';hit.className='hit';line.className='line';
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+row[1]+'"/></svg>'+row[0];
+ hit.tabIndex=-1;hit.setAttribute('aria-label',row[0]);
+ hit.onclick=b.onclick=()=>show(row);
+ room.append(line,hit,b);return [b,hit,line]
+});
+function layout(){
+ const w=room.clientWidth,h=room.clientHeight;
+ pins.forEach(([b,hit,line],i)=>{
+  const [x,y,u,v]=data[i][matchMedia('(orientation:portrait)').matches?3:2];
+  const left=Math.max(b.offsetWidth/2+5,Math.min(w-b.offsetWidth/2-5,w*x/100));
+  const dx=left-w*u/100,dy=h*(y-v)/100;
+  b.style.left=left+'px';b.style.top=y+'%';
+  hit.style.left=line.style.left=u+'%';hit.style.top=line.style.top=v+'%';
+  line.style.width=Math.hypot(dx,dy)+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)'
+ })
+}
+new ResizeObserver(layout).observe(room);layout();
+</script>
+</body>
+</html>
