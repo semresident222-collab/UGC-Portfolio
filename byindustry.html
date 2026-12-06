@@ -83,35 +83,35 @@ const data=[
 ['Travel','M2 11l8-1 1-7q1-2 2 0l1 7 8 2v2l-8-1-1 6 3 2H8l3-2-1-6-8 1z',[31,84,18,88],[44,78,17,79],['Reviews','Vlogs & Everyday Integration','Neurodivergent-Led Content','Where To & Travel Tips']]
 ];
 const $=s=>document.querySelector(s),room=$('.room'),panel=$('dialog'),choices=$('#choices');
-let fromList=false;
 const drawer=$('#drawer'),frame=drawer.querySelector('iframe');
 drawer.onclick=e=>{if(e.target===drawer)drawer.close()};
 window.addEventListener('message',e=>{
- if(e.source===frame.contentWindow && (location.protocol==='file:' || e.origin===location.origin) && e.data==='close-hair')drawer.close()
+ if(e.source===frame.contentWindow && (location.protocol==='file:' || e.origin===location.origin) && ['close-hair','close-fashion','close-tech','close-travel','close-makeup','close-home'].includes(e.data))drawer.close()
 });
+const collections={
+ 'Makeup':['makeup','Makeup'],
+ 'Wigs & Hair':['hair','Wigs & Hair'],
+ 'Fashion':['fashion','Fashion & Accessories'],
+ 'Tech':['tech','Technology & AI'],
+ 'Home & Living':['home','Home & Living'],
+ 'Travel':['travel','Travel & Hospitality']
+};
 function show(item){
- if(item && item[0]==='Wigs & Hair'){
-  frame.src='hair.html';drawer.showModal();return
+ if(item){
+  const [file,label]=collections[item[0]];
+  drawer.setAttribute('aria-label',label);frame.title=label;
+  frame.src=file+'.html';drawer.showModal();return
  }
  choices.replaceChildren();
- $('#title').textContent=item?item[0]:'Browse by industry';
- $('#mail').href='mailto:collabs.marthamyway@gmail.com?subject='+encodeURIComponent(item?item[0]+' collaboration':'Rate card request');
- $('#mail').textContent=item?'Enquire about '+item[0]:'Request Rate Card';
- if(item){
-  const ul=document.createElement('ul');
-  for(const name of item[4]){const li=document.createElement('li');li.textContent=name;ul.append(li)}
-  choices.innerHTML='<p>Planned collection · Samples coming soon</p>';
-  choices.append(ul);
- }else{
-  for(const row of data){
-   const b=document.createElement('button');b.textContent=row[0];b.onclick=()=>{fromList=true;show(row)};choices.append(b)
-  }
+ $('#title').textContent='Browse by industry';
+ $('#mail').href='mailto:collabs.marthamyway@gmail.com?subject=Rate%20Card%20Request';
+ $('#mail').textContent='Request Rate Card';
+ for(const row of data){
+  const b=document.createElement('button');b.textContent=row[0];b.onclick=()=>show(row);choices.append(b)
  }
- if(!panel.open)panel.showModal();
- $('#back').focus();panel.scrollTop=0
+ panel.showModal();panel.scrollTop=0
 }
-$('#back').onclick=()=>{if(fromList){fromList=false;show()}else panel.close()};
-panel.onclose=()=>fromList=false;
+$('#back').onclick=()=>panel.close();
 $('#list').onclick=()=>show();
 const pins=data.map(row=>{
  const b=document.createElement('button'),hit=document.createElement('button'),line=document.createElement('span');
@@ -136,4 +136,6 @@ new ResizeObserver(layout).observe(room);layout();
 </script>
 </body>
 </html>
+
+
 
