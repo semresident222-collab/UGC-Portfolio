@@ -37,14 +37,14 @@ body{margin:0;color:#560a19;background:#320610;font-family:Georgia,'Times New Ro
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #570616!important;outline-offset:1px}
-main{height:100vh;height:100dvh;min-height:320px;position:relative;isolation:isolate;overflow:hidden}
+main{height:100vh;height:100dvh;min-height:320px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#ffe6b7,#edc08b 45%,#5b1120)}
 picture,picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
 header{position:absolute;top:9%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 1px 5px #ffe5b6}
 h1{font:normal min(7.6vw,13.3vh)/1.03 Signature,cursive;margin:0;-webkit-text-stroke:.009em currentColor}
 .tag{font:600 min(1.02vw,1.95vh)/1.2 Georgia,serif;letter-spacing:.34em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:1em;margin:.55em 0 0}
 .tag:before,.tag:after{content:"";width:3.6em;height:1px;background:currentColor}
 .jewel{color:#fff2d5;border:2px solid transparent;background:linear-gradient(167deg,#94172a,#6d0416 54%,#480412) padding-box,linear-gradient(160deg,#af6b25,#fff7c0 28%,#da9037 60%,#ffe696 85%,#ae621c) border-box;box-shadow:inset 0 0 0 1px #ffda813d,0 3px 9px #37040e57;text-shadow:0 1px 2px #3f0212;border-radius:100px}
-#ask{position:absolute;right:max(3vw,env(safe-area-inset-right));bottom:max(4vh,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:46px;font-size:clamp(15px,1.2vw,21px);padding:4px 16px 4px 4px}
+#ask{position:absolute;left:max(3vw,env(safe-area-inset-left));bottom:max(4vh,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:46px;font-size:clamp(15px,1.2vw,21px);padding:4px 16px 4px 4px}
 .avatar{width:2.45em;aspect-ratio:1;border-radius:50%;border:1px solid #ffdc86;background:white url(assets/martha.jpg) 50% 1%/123% auto no-repeat}
 @media(hover:hover){.jewel:hover{filter:brightness(1.16)}}
 @media(prefers-reduced-motion:no-preference){.jewel{transition:filter .2s,translate .2s}.jewel:hover{translate:0 -2px}#ask:hover .avatar{animation:hop .42s ease-out}@keyframes hop{50%{transform:translateY(-5px) rotate(-6deg)}}}
@@ -54,10 +54,10 @@ picture img{object-position:55% top}
 header{top:10.4%;left:51%}
 h1{font-size:10.95vw}
 .tag{font-size:2.38vw;letter-spacing:.26em}
-#ask{right:4%;bottom:max(3.5vh,env(safe-area-inset-bottom))}
+#ask{left:4%;bottom:max(3.5vh,env(safe-area-inset-bottom))}
 }
 nav{
- position:absolute;bottom:8%;left:max(4%,env(safe-area-inset-left));
+ position:absolute;bottom:8%;right:max(4%,env(safe-area-inset-right));
  display:grid;gap:clamp(10px,1.55vh,20px);width:clamp(244px,23vw,420px)
 }
 nav a{
@@ -68,15 +68,16 @@ nav a{
 nav svg{height:1.28em;width:1.28em;stroke:#ffe5a4;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 nav a:after{content:"";width:.36em;height:.36em;border:solid #ffe4a4;border-width:2px 2px 0 0;transform:rotate(45deg)}
 @media(orientation:portrait){
- nav{bottom:clamp(92px,15%,19vh);width:min(65vw,340px);left:4%}
+ nav{bottom:clamp(92px,15%,19vh);width:min(65vw,340px);right:4%}
  nav a{font-size:clamp(14px,4.35vw,23px);padding:.62em .85em;gap:.48em}
 }
 @media(max-width:360px){nav{width:70vw}}
 @media(max-height:499px) and (orientation:landscape){
- nav{width:220px;bottom:6%}nav a{font-size:15px;min-height:44px}
+ nav{width:min(220px,54vw);bottom:6%}nav a{font-size:15px;min-height:44px}
  .tag{font-size:9px}#ask{font-size:14px}
 }
 @media(min-aspect-ratio:2/1){header{top:11%}}
+@media(max-width:485px) and (orientation:landscape){nav{bottom:31%;width:223px}}
 dialog{width:min(440px,92vw);max-height:85dvh;background:#fff8ea;color:#590b1b;border:2px solid #d8a64e;border-radius:24px;padding:24px;box-shadow:0 24px 70px #2d021359}
 dialog::backdrop{background:#27020cb0;backdrop-filter:blur(5px)}
 dialog h2{margin:6px 32px 20px 0;font-size:28px}
@@ -110,9 +111,9 @@ section:target{display:block}
 </a>
 </nav>
 <button class="jewel" id="ask" aria-haspopup="dialog"><span class="avatar" aria-hidden="true"></span>Ask Martha</button>
-<picture>
+<picture role="img" aria-label="Martha facing her reflection in a gold mirror">
 <source media="(orientation:portrait)" srcset="assets/mirror-mobile.jpg">
-<img alt="Martha in an ivory top facing her reflection in a gold mirror, wearing a green floral dress." fetchpriority="high" src="assets/mirror-desktop.jpg">
+<img alt="" fetchpriority="high" src="assets/mirror-desktop.jpg">
 </picture>
 </main>
 <section id="industries">
