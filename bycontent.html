@@ -1,1 +1,164 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>By Content Style | Martha, My Way</title>
+<meta name="description" content="Explore 15 creative formats across Martha’s commercial, creative and signature collections.">
+<link rel="canonical" href="https://studio.marthakoroma.com/bycontent.html">
+<style>
+@font-face{font-family:signature;src:url(assets/sig.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 40% 35%,#710a20,transparent 70%),linear-gradient(115deg,#270008,#49000d,#200007);color:#ffefce;font:17px Georgia,serif;min-height:100vh}
+main{width:min(1100px,96%);margin:auto;padding-bottom:32px}
+button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid #edc373;border-radius:28px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
+button:hover,a:hover{background-color:#ffffff18}
+:focus-visible{outline:3px solid white;outline-offset:2px}
+header,h2,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:16px 0}
+h1{font:clamp(35px,6vw,74px)/1 signature;text-align:center;margin:0}
+small{display:block;font:600 clamp(9px,1.2vw,14px) Georgia;text-transform:uppercase;letter-spacing:.36em;margin-top:7px}
+.hero{border:1px solid #d9a75c;border-radius:20px;min-height:155px;height:min(25vw,260px);background:linear-gradient(90deg,transparent 35%,#360008 80%),radial-gradient(ellipse at 25% 120%,#bd2938,transparent 60%),repeating-linear-gradient(105deg,#43010c,#92172a 6%,#340008 11%);position:relative;overflow:hidden;display:grid;place-items:center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;mask-image:linear-gradient(to right,black 45%,transparent 80%)}
+.hero div{position:relative;text-align:center}
+.hero:has(img:not([hidden])) div{margin-left:57%}
+strong{font:italic bold clamp(35px,6vw,76px)/.93 Georgia;display:block}
+.hero button{margin-top:12px;background:#fff0d1;color:#41000b;font-weight:bold}
+[hidden]{display:none!important}
+h2{font-size:clamp(18px,3.2vw,34px);margin:18px 1% 0}
+h2 span{flex:1}
+h2 b{color:#f9c469;font-weight:400}
+h2 button{width:44px;padding:0;font-size:30px}
+.reel{position:relative;touch-action:pan-y;user-select:none;isolation:isolate;filter:drop-shadow(0 12px 8px #190002aa)}
+.window{position:absolute;inset:0;overflow:hidden;border-radius:12% / 26%;background:#240008}
+.frame{position:absolute;top:0;left:0;padding:0;border-radius:0;border:2px solid #e9af59;background:#480412;overflow:hidden;will-change:transform}
+.frame img{width:100%;height:100%;object-fit:fill;pointer-events:none}
+.frame:hover img,.frame:focus-visible img{filter:brightness(1.19)}
+.frame:focus-visible{outline-offset:-6px}
+.rail{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
+footer{margin:32px 0 0}
+dialog{background:#440612;color:#fff1d2;border:1px solid #efc677;border-radius:20px;width:min(94%,510px);max-height:88dvh;padding:20px}
+dialog::backdrop{background:#180006cd;backdrop-filter:blur(5px)}
+dialog h2{margin:20px 0;font-size:26px}
+dialog p{line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.grid button{padding:0;border-radius:10px;overflow:hidden}
+.grid img{width:100%}
+#all{width:min(96%,900px)}
+iframe{width:100%;aspect-ratio:16/9;border:0}
+@media(max-width:650px){
+header{display:grid;grid-template-columns:1fr 1fr;padding:9px 0 15px}
+h1{grid-row:2;grid-column:1/3;font-size:46px}
+header button{justify-self:end}header a{justify-self:start}
+header button,header a,footer a{font-size:15px}
+h2{gap:5px}h2 button{width:44px}h2 span{font-size:clamp(16px,4.6vw,23px)}
+.hero:has(img:not([hidden])) div{margin-left:52%}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html">‹ Home</a><h1>Martha, My Way<small>By Content Style</small></h1><button id="view">⊞　View All 15</button></header>
+<div class="hero"><img hidden alt="" id="banner"><div><strong>Now<br>Showing</strong><button hidden id="play">▶　Play</button></div></div>
+<div id="collections"></div>
+<footer><a href="byindustry.html">By Industry</a><a href="mailto:collabs.marthamyway@gmail.com?subject=Rate%20Card%20Request">Request Rate Card</a></footer>
+</main>
+<dialog id="all"><button onclick="this.closest('dialog').close()">‹ Back</button><h2>All 15 styles</h2><div class="grid"></div></dialog>
+<dialog id="detail"><button onclick="this.closest('dialog').close()">‹ Back</button><div id="inside"></div></dialog>
+<script>
+// Set these when the featured artwork and finished video are ready.
+const headerImage='assets/now-showing.jpg';
+const youtubeID='';
+const files='unboxing before-and-after problem-and-solution tutorials natural-ugc aesthetic cinematic storytelling lob-fashion pov-and-comedy ai-studio carousels vlogs neurodivergent-led interactive'.split(' ');
+const titles=['Unboxing & First Impressions','Before & After','Problem & Solution','Tutorials & Product Demonstrations','Authentic & Natural UGC','Aesthetic Videos','Creative Cinematic Commercials','Storytelling & Brand Shoutouts','Luxury on a Budget (LOB) Fashion','POV & Relatable Comedy','AI-Assisted Creative Production','Slideshows & Photo Carousels','Vlogs & Everyday Product Integration','Neurodivergent-Led Content','Interactive Digital Experiences'];
+const categories=['Fashion · Wigs & Hair','Makeup · Wigs & Hair','Tech · Home & Living · Makeup comparisons','Makeup · Wigs & Hair · Home DIY','Wigs & Hair · Travel reviews','Home & Living','Fashion','Makeup','Fashion','Home & Living','Tech','Fashion','Travel · Where To & Travel Tips','Travel · Tech','Tech'];
+const $=s=>document.querySelector(s),detail=$('#detail');
+const banner=$('#banner');
+banner.onload=()=>banner.hidden=false;
+if(headerImage)banner.src=headerImage;
+if(youtubeID){
+ $('#play').hidden=false;
+ $('#play').onclick=()=>{
+  $('#inside').innerHTML='<iframe title="Featured video" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(youtubeID)+'"></iframe>';
+  detail.showModal()
+ }
+}
+detail.onclose=()=>$('#inside').replaceChildren();
+$('#view').onclick=()=>$('#all').showModal();
+function card(i){
+ const b=document.createElement('button');
+ b.innerHTML='<img draggable="false" alt="" src="assets/'+files[i]+'.png">';
+ b.setAttribute('aria-label',titles[i]);b.title=titles[i];
+ b.onclick=()=>{
+  $('#inside').innerHTML='<h2>'+titles[i]+'</h2><p>'+categories[i]+'</p><p>Samples coming soon.</p><a href="mailto:collabs.marthamyway@gmail.com?subject='+encodeURIComponent('Enquiry — '+titles[i])+'">Enquire about this style</a>';
+  detail.showModal()
+ };
+ return b
+}
+titles.forEach((_,i)=>$('.grid').append(card(i)));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+['Commercial','Creative','Signature'].forEach((name,k)=>{
+ const section=document.createElement('section');
+ section.innerHTML='<h2><b>0'+(k+1)+'</b><span>'+name+' Collection</span><button aria-label="Previous '+name+' frame">‹</button><button aria-label="Next '+name+' frame">›</button></h2><div class="reel"><div class="window"></div><svg class="rail" aria-hidden="true"></svg></div>';
+ $('#collections').append(section);
+ const reel=section.querySelector('.reel'),win=reel.firstChild,svg=reel.lastChild;
+ const cards=Array.from({length:5},(_,i)=>card(k*5+i));
+ cards.forEach(b=>{b.className='frame';win.append(b)});
+ let w,h,step,bend,rim,visible,pos=0,anim=0,start=null,dragged=false;
+ const spare=card(k*5);
+ spare.className='frame';spare.tabIndex=-1;spare.setAttribute('aria-hidden','true');spare.style.pointerEvents='none';win.append(spare);
+ function paint(){
+  spare.hidden=true;
+  cards.forEach((b,i)=>{
+   const d=((i-2-pos)%5+7.5)%5-2.5;
+   const x=w/2+d*step,t=2*x/w-1;
+   const y=rim+bend*t*t;
+   b.style.transform='translate('+(x-step/2-2)+'px,'+y+'px) rotate('+Math.atan(4*bend*t/w)+'rad)';
+   if(visible===5 && Math.abs(d)>2.001){
+    const other=d-Math.sign(d)*5,xx=w/2+other*step,tt=2*xx/w-1;
+    spare.hidden=false;
+    if(spare.firstChild.src!==b.firstChild.src)spare.firstChild.src=b.firstChild.src;
+    spare.style.width=b.style.width;spare.style.height=b.style.height;
+    spare.style.transform='translate('+(xx-step/2-2)+'px,'+(rim+bend*tt*tt)+'px) rotate('+Math.atan(4*bend*tt/w)+'rad)';
+   }
+   b.tabIndex=Math.abs(d)<visible/2?0:-1
+  })
+ }
+ function resize(){
+  w=reel.clientWidth;visible=w<625?2.28:5;step=w/visible;bend=w*.036;rim=Math.max(10,w*.017);h=step*.97;
+  const height=h+2*rim+bend+5;
+  reel.style.height=height+'px';
+  cards.forEach(b=>{b.style.width=step+5+'px';b.style.height=h+'px'});
+  const arc=y=>'M0 '+(y+bend)+' Q'+w/2+' '+(y-bend)+' '+w+' '+(y+bend);
+  win.style.clipPath='path("'+arc(rim/2)+' L'+w+' '+(bend+h+rim*1.5)+' Q'+w/2+' '+(h+rim*1.5-bend)+' 0 '+(h+rim*1.5+bend)+' Z")';
+  svg.innerHTML='<defs><linearGradient id="g'+k+'"><stop stop-color="#a35414"/><stop offset=".18" stop-color="#ffdf87"/><stop offset=".42" stop-color="#fff3bd"/><stop offset=".68" stop-color="#e5a044"/><stop offset=".85" stop-color="#fff2b7"/><stop offset="1" stop-color="#ad5710"/></linearGradient></defs>'+
+  [rim/2+1,h+rim*1.5-1].map(y=>'<path d="'+arc(y)+'" stroke="url(#g'+k+')" stroke-width="'+rim+'" fill="none"/><path d="'+arc(y)+'" stroke="#360008" stroke-width="'+rim*.49+'" stroke-dasharray="'+rim*.73+' '+rim*.59+'" fill="none"/>').join('')+
+  '<ellipse cx="'+rim*1.65+'" cy="'+(height-rim*.65)+'" rx="'+rim*1.6+'" ry="'+rim*.62+'" fill="#491608" stroke="url(#g'+k+')" stroke-width="3"/>';
+  paint()
+ }
+ function roll(n){
+  cancelAnimationFrame(anim);
+  const a=pos,target=Math.round(pos)+n,begin=performance.now();
+  function tick(time){
+   const t=reduced.matches?1:Math.min(1,(time-begin)/510);
+   pos=a+(target-a)*(1-Math.pow(1-t,3));paint();
+   svg.querySelectorAll('[stroke-dasharray]').forEach(p=>p.setAttribute('stroke-dashoffset',pos*step));
+   if(t<1)anim=requestAnimationFrame(tick)
+  }
+  anim=requestAnimationFrame(tick)
+ }
+ section.querySelectorAll('h2 button').forEach((b,i)=>b.onclick=()=>roll(i?1:-1));
+ reel.onpointerdown=e=>{start=e.clientX;dragged=false};
+ reel.onpointerup=e=>{
+  if(start===null)return;
+  const dx=e.clientX-start;start=null;
+  if(Math.abs(dx)>24){dragged=true;roll(dx<0?1:-1)}
+ };
+ reel.onpointercancel=()=>start=null;
+ reel.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();dragged=false}},true);
+ reel.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();roll(e.key==='ArrowRight'?1:-1)}};
+ resize();if(visible<5){pos=-2;paint()}
+ new ResizeObserver(()=>{if(w!==reel.clientWidth)requestAnimationFrame(resize)}).observe(reel)
+});
+</script>
+</body></html>
