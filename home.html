@@ -1,1 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home &amp; Living | Martha, My Way</title>
+<style>
+@font-face{font-family:Script;src:url(https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#fff1d5;background:radial-gradient(ellipse at 42% 30%,#830e24aa,transparent 70%),repeating-linear-gradient(113deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(115deg,#35000b,#670013 55%,#310008);min-height:100dvh;text-align:center;font-family:Georgia,serif}
+main{padding:24px 6% max(25px,env(safe-area-inset-bottom));max-width:760px;margin:auto}
+h1{font:normal clamp(40px,11vw,80px)/1.2 Script,'Brush Script MT',Georgia,serif;margin:0 24px 22px}
+#close{position:fixed;right:10px;top:10px;width:44px;height:44px;font-size:29px;z-index:3;background:#540517;color:#ffdf95}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,5vw,34px) 6%;max-width:min(100%,max(340px,65vh));margin:auto}
+.card{position:relative;color:#550717;background:linear-gradient(120deg,#fffdf4,#f9e8ca);padding:5% 5% 7%;box-shadow:1px 7px 14px #18000499;transform:rotate(-3deg);border-radius:2px}
+.card:nth-child(even){transform:rotate(3deg)}
+.card:nth-child(3){transform:rotate(-1.8deg)}
+.card:before{content:"";position:absolute;top:-4%;left:30%;width:40%;height:10%;transform:rotate(-5deg);background:linear-gradient(115deg,#d7a866aa,#ffe5accc,#cfa46faa);box-shadow:0 1px 2px #63320740;z-index:1}
+.card:nth-child(even):before{transform:rotate(7deg)}
+.photo{display:grid;place-items:center;aspect-ratio:1.24;background:linear-gradient(145deg,#e3c5a5,#f5dfc2);box-shadow:inset 0 2px 6px #74380a40;position:relative}
+img{width:100%;height:100%;object-fit:cover;position:absolute}
+a.card .photo:after{content:"▶";background:#580416dc;color:#fff2cf;padding:10px 13px;border-radius:50%;position:relative}
+h2{font:normal clamp(16px,5vw,31px)/1.12 Script,'Brush Script MT',Georgia,serif;margin:10px 0 4px}
+p{margin:0;font-size:clamp(12px,2.9vw,16px)}
+footer{margin-top:24px}
+footer:before{content:"✦";display:block;color:#edc273;background:linear-gradient(#c59753,#c59753) left center/43% 1px no-repeat,linear-gradient(#c59753,#c59753) right center/43% 1px no-repeat;width:55%;margin:auto}
+footer p{font:italic clamp(17px,3.6vw,23px)/1.25 Georgia;margin:10px auto 16px;max-width:410px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.actions a,#close{display:flex;align-items:center;justify-content:center;border-radius:42px;border:1px solid #f2c575}
+.actions a{gap:7px;min-height:44px;padding:8px 15px;font-size:clamp(14px,2.6vw,17px)}
+.actions a:first-child{background:#ffe7b8;color:#550618}
+.actions a:hover{box-shadow:0 0 12px #ffda8c88}
+@media(max-width:480px){.actions a{width:100%}main{padding-top:20px}h1{font-size:10vw}}
+h1{font-size:clamp(26px,8vw,57px)}
+h2{font-size:clamp(18px,4.6vw,29px);text-wrap:balance}
+a.card.project .photo:after{content:"↗"}
+</style>
+</head>
+<body>
+<a id="close" href="byindustry.html" aria-label="Close Home &amp; Living">×</a>
+<main>
+<h1>Home &amp; Living</h1>
+<div class="grid"></div>
+<footer>
+<p>See something you like or have something else in mind?</p>
+<div class="actions">
+<a href="mailto:collabs.marthamyway@gmail.com?subject=Home%20%26%20Living%20%E2%80%94%20Creative%20Collaboration%20Enquiry"><span aria-hidden="true">✉</span> Enquire About a Project</a>
+<a href="mailto:collabs.marthamyway@gmail.com?subject=Home%20%26%20Living%20%E2%80%94%20Rate%20Card%20Request"><span aria-hidden="true">♡</span> Request Rate Card</a>
+</div>
+</footer>
+</main>
+<!-- Paste full HTTPS links in youtube. Use assets/filename for thumbnails. -->
+<script type="application/json" id="samples">
+[
+ {"id":"home-diy","style":"tutorials","substyle":"diy","title":"DIY","description":"Hands-on home projects","thumbnail":"","youtube":""},
+ {"id":"home-solutions","style":"problem-and-solution","title":"Problem & Solution","description":"Small-space organisation","thumbnail":"","youtube":""},
+ {"id":"home-aesthetic","style":"aesthetic","title":"Aesthetic Videos","description":"Interiors and product details","thumbnail":"","youtube":""},
+ {"id":"home-comedy","style":"pov-and-comedy","title":"POV & Relatable Comedy","description":"Everyday moments at home","thumbnail":"","youtube":""}
+]
+</script>
+<script>
+for(const item of JSON.parse(document.querySelector('#samples').textContent)){
+ const project=item.website?.startsWith('https://');
+ const live=project||/^https:\/\/(?:(?:www\.|m\.)?youtube\.com|youtu\.be)\/.+/.test(item.youtube);
+ const card=document.createElement(live?'a':'article');
 
+ card.className='card';card.id=item.id;
+ if(live){card.href=project?item.website:item.youtube; if(project)card.classList.add('project');card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label',item.title+(project?' — Visit website in a new tab':' — Watch on YouTube in a new tab'))}
+ const photo=document.createElement('div');photo.className='photo';
+ if(item.thumbnail){const img=new Image();img.alt='';img.onerror=()=>img.remove();img.src=item.thumbnail;photo.append(img)}
+ const title=document.createElement('h2'),caption=document.createElement('p');
+ title.textContent=item.title;caption.textContent=item.description;
+ card.append(photo,title,caption);document.querySelector('.grid').append(card)
+}
+if(window.parent!==window){
+ const exit=()=>parent.postMessage('close-home',location.protocol==='file:'?'*':location.origin);
+ document.querySelector('#close').onclick=e=>{e.preventDefault();exit()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
+}
+</script>
+</body></html>
