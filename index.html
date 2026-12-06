@@ -110,7 +110,6 @@ section:target{display:block}
   By Content Style
 </a>
 </nav>
-<button class="jewel" id="ask" aria-haspopup="dialog"><span class="avatar" aria-hidden="true"></span>Ask Martha</button>
 <picture role="img" aria-label="Martha facing her reflection in a gold mirror">
 <source media="(orientation:portrait)" srcset="assets/mirror-mobile.PNG">
 <img alt="" fetchpriority="high" src="assets/mirror-desktop.PNG">
@@ -255,7 +254,7 @@ function openPanel(key){
  panel.showModal();panel.scrollTop=0;
  if(key==='ask')body.querySelector('input').focus();
 }
-for(const key of ['industry','style','ask'])el(key).onclick=event=>{
+for(const key of ['industry','style'])el(key).onclick=event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey)return;
  event.preventDefault();openPanel(key);
 };
@@ -283,5 +282,6 @@ panel.onclick=e=>{
  if(e.target===panel && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom))panel.close();
 };
 </script>
+<script src="ask-martha.js" data-page="home" defer></script>
 </body>
 </html>
