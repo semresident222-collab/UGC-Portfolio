@@ -37,12 +37,12 @@ const LINK = {
 
 /* ---------- What the studio offers ---------- */
 const INDUSTRIES = [
-  [/\b(make-?up|beauty|cosmetics?|glam|skin ?care|lipstick|foundation)\b/, 'Makeup', ['Storytelling & Brand Shoutouts', 'Tutorials', 'Comparisons', 'Before & After']],
-  [/\b(wigs?|hair|lace|frontals?|braids?|extensions?)\b/, 'Wigs & Hair', ['Unboxing', 'Before & After', 'Wig Installation Tutorials', 'Authentic & Natural UGC']],
-  [/\b(fashion|cloth(es|ing)|outfits?|accessor\w*|jewell?ery|bags?|shoes|boots|dresses)\b/, 'Fashion & Accessories', ['Unboxing', 'Creative Cinematic Commercials (CCC)', 'Luxury on a Budget (LOB)', 'Slideshows & Photo Carousels']],
-  [/\b(tech|technology|gadgets?|apps?|software|digital|electronics?)\b/, 'Technology & AI', ['Problem & Solution', 'AI-Assisted Creative Production', 'Interactive Digital Experiences', 'Neurodivergent-Led Content']],
-  [/\b(home|living|interiors?|decor|furniture|diy|kitchen|cleaning)\b/, 'Home & Living', ['DIY', 'Problem & Solution', 'Aesthetic Videos', 'POV & Relatable Comedy']],
-  [/\b(travel\w*|trips?|hotels?|hospitality|restaurants?|airbnb|tourism|destinations?)\b/, 'Travel & Hospitality', ['Reviews', 'Vlogs & Everyday Integration', 'Neurodivergent-Led Content', 'Where To & Travel Tips']]
+  [/\b(make-?up|beauty|cosmetics?|glam|skin ?care|lipstick|foundation|kosmetik|schminke)\b/, 'Makeup', ['Storytelling & Brand Shoutouts', 'Tutorials', 'Comparisons', 'Before & After']],
+  [/\b(wigs?|hair|lace|frontals?|braids?|extensions?|haare|per.cken?)\b/, 'Wigs & Hair', ['Unboxing', 'Before & After', 'Wig Installation Tutorials', 'Authentic & Natural UGC']],
+  [/\b(fashion|cloth(es|ing)|outfits?|accessor\w*|jewell?ery|bags?|shoes|boots|dresses|mode|kleidung|schmuck)\b/, 'Fashion & Accessories', ['Unboxing', 'Creative Cinematic Commercials (CCC)', 'Luxury on a Budget (LOB)', 'Slideshows & Photo Carousels']],
+  [/\b(tech|technology|gadgets?|apps?|software|digital|electronics?|technik)\b/, 'Technology & AI', ['Problem & Solution', 'AI-Assisted Creative Production', 'Interactive Digital Experiences', 'Neurodivergent-Led Content']],
+  [/\b(home|living|interiors?|decor|furniture|diy|kitchen|cleaning|wohnen|einrichtung)\b/, 'Home & Living', ['DIY', 'Problem & Solution', 'Aesthetic Videos', 'POV & Relatable Comedy']],
+  [/\b(travel\w*|trips?|hotels?|hospitality|restaurants?|airbnb|tourism|destinations?|reisen?|urlaub)\b/, 'Travel & Hospitality', ['Reviews', 'Vlogs & Everyday Integration', 'Neurodivergent-Led Content', 'Where To & Travel Tips']]
 ];
 // [pattern, style, collection, where it's used, optional extra line]
 const STYLES = [
@@ -69,54 +69,97 @@ const COLLECTIONS = {
 };
 const list = items => items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
 
-/* ---------- The answers (checked top to bottom, first match wins) ---------- */
-function reply(raw) {
-  const q = raw.toLowerCase().replace(/[’']/g, "'").trim();
+/* ---------- The answers (checked top to bottom, first match wins) ----------
+   say(text, [links], [follow-up questions])
+   German keywords are understood too; replies stay in English. */
+const say = (text, links = [], next = []) => ({text, links, next});
+const ASK = {
+  create: 'What do you create?', rates: 'How do I get your rates?', work: 'How do we work together?',
+  industries: 'Which industries do you cover?', styles: 'What styles do you offer?'
+};
+function match(q) {
   const words = q.split(/\s+/).length;
-  const say = (text, ...links) => ({text, links});
 
-  if (/^(hi|hey|hello|hallo|hiya|good (morning|afternoon|evening))\b/.test(q) && words <= 4)
-    return say('Hi! We’re the Martha, My Way studio guide. Ask us about what we create, a particular industry or how to work together.');
+  if (/^(hi|hey|hello|hallo|hiya|moin|servus|good (morning|afternoon|evening)|guten (morgen|tag|abend))\b/.test(q) && words <= 4)
+    return say('Hi! We’re the Martha, My Way studio guide. Ask us about what we create, a particular industry or how to work together.', [], [ASK.create, ASK.rates]);
   if (/\b(thanks?|thank you|thx|danke|cheers)\b/.test(q) && words <= 5)
     return say('You’re welcome! Anything else, just ask.');
 
-  if (/\b(rates?|pric\w*|costs?|charges?|fees?|quotes?|how much|budget)\b/.test(q) && !/on a budget|\blob\b/.test(q))
-    return say('We share our current rates on request. Tap below and we’ll send you the rate card.', LINK.rates);
-  if (/availab|turnaround|deadline|timeline|how (long|fast|soon)|\bbook(ing)?\b|schedule|\bdates?\b/.test(q))
-    return say('That depends on the project. Email us your brief and timeline and we’ll confirm what’s possible.', LINK.email);
-  if (/usage|rights|licen[cs]|whitelist|paid ads?|spark ads?|raw (files|footage)|exclusiv/.test(q))
-    return say('Usage rights, ads and file handovers are agreed per project. Email us what you need and we’ll talk it through.', LINK.email);
-  if (/contact|e-?mail|reach|collab|work (together|with)|\bhire\b|partner|get started|\bbrief\b|pitch|\bdm\b/.test(q))
-    return say('The best way to start is an email with your brand, the product, your timeline and where you plan to use the content.', LINK.email);
-  if (/samples?|examples?|portfolio|your work|previous work|past work|showreel|show me/.test(q))
-    return say('We’re adding samples now. In the meantime you can browse the planned collections by industry or by content style.', LINK.industry, LINK.content);
+  if (/\b(rates?|pric\w*|costs?|charges?|fees?|quotes?|how much|budget|preis\w*|kost(en|et)|honorar|angebot|wie viel)\b/.test(q) && !/on a budget|\blob\b/.test(q))
+    return say('We share our current rates on request. Tap below and we’ll send you the rate card.', [LINK.rates], [ASK.work]);
+  if (/availab|turnaround|deadline|timeline|how (long|fast|soon)|\bbook(ing)?\b|schedule|\bdates?\b|verf.gbar|termin|zeitraum|buchen|\bwann\b/.test(q))
+    return say('That depends on the project. Email us your brief and timeline and we’ll confirm what’s possible.', [LINK.email], [ASK.rates]);
+  if (/usage|rights|licen[cs]|whitelist|paid ads?|spark ads?|raw (files|footage)|exclusiv|nutzungsrecht/.test(q))
+    return say('Usage rights, ads and file handovers are agreed per project. Email us what you need and we’ll talk it through.', [LINK.email], [ASK.rates]);
+  if (/contact|e-?mail|reach|collab|work (together|with)|\bhire\b|partner|get started|\bbrief\b|pitch|\bdm\b|kontakt|zusammenarbeit|anfrage/.test(q))
+    return say('The best way to start is an email with your brand, the product, your timeline and where you plan to use the content.', [LINK.email], [ASK.rates]);
+  if (/samples?|examples?|portfolio|your work|previous work|past work|showreel|show me|beispiel/.test(q))
+    return say('We’re adding samples now. In the meantime you can browse the planned collections by industry or by content style.', [LINK.industry, LINK.content], [ASK.industries, ASK.styles]);
 
-  if (/what (do|can) you (do|make|create|offer)|services|what is ugc|ugc mean|what kind|what you (do|make|create)/.test(q))
-    return say('We create English-language UGC, lifestyle photography and interactive projects for makeup, wigs & hair, fashion, tech, home and travel brands. There are 15 content styles, grouped into Commercial, Creative and Signature collections.', LINK.industry, LINK.content);
-  if (/who (is|are)|about (you|martha)|martha'?s? background|tell me about (you|martha)/.test(q))
-    return say('Martha is a Berlin-based lifestyle creator and creative technologist. She brings a West African AuDHD perspective to English-language work across beauty, fashion, tech, home and travel.');
-  if (/berlin|germany|based|where are you|located|location|languages?|english|german|deutsch/.test(q))
-    return say('We’re based in Berlin and create content in English.');
+  if (/what (do|can) you (do|make|create|offer)|services|what is ugc|ugc mean|what kind|what you (do|make|create)|was (machst|macht|bietest|bietet)|leistungen/.test(q))
+    return say('We create English-language UGC, lifestyle photography and interactive projects for makeup, wigs & hair, fashion, tech, home and travel brands. There are 15 content styles, grouped into Commercial, Creative and Signature collections.', [LINK.industry, LINK.content], [ASK.industries, ASK.styles]);
+  if (/who (is|are)|about (you|martha)|martha'?s? background|tell me about (you|martha)|wer (ist|bist|seid)/.test(q))
+    return say('Martha is a Berlin-based lifestyle creator and creative technologist. She brings a West African AuDHD perspective to English-language work across beauty, fashion, tech, home and travel.', [], [ASK.create]);
+  if (/berlin|germany|based|where are you|located|location|languages?|english|german|deutsch|sprache|standort|wo (bist|seid)/.test(q))
+    return say('We’re based in Berlin and create content in English.', [], [ASK.work]);
 
   for (const name of Object.keys(COLLECTIONS))
     if (new RegExp('\\b' + name.toLowerCase() + '\\b' + (name === 'Creative' ? '\\s+(collection|styles?)' : '')).test(q))
-      return say('Our ' + name + ' collection includes ' + list(COLLECTIONS[name]) + '.', LINK.content);
-  if (/collections?/.test(q))
-    return say('We have three collections: Commercial, Creative and Signature, with five styles in each. Ask us about any of them.', LINK.content);
-  if (/industr|niches?|categor|which (brands|products)|what (brands|products)/.test(q))
-    return say('We cover six industries: ' + list(INDUSTRIES.map(i => i[1])) + '.', LINK.industry);
+      return say('Our ' + name + ' collection includes ' + list(COLLECTIONS[name]) + '.', [LINK.content],
+        Object.keys(COLLECTIONS).filter(n => n !== name).map(n => 'What’s in the ' + n + ' collection?'));
+  if (/collections?|kollektion/.test(q))
+    return say('We have three collections: Commercial, Creative and Signature, with five styles in each.', [LINK.content],
+      Object.keys(COLLECTIONS).map(n => 'What’s in the ' + n + ' collection?'));
+  if (/industr|niches?|categor|which (brands|products)|what (brands|products)|branche/.test(q))
+    return say('We cover six industries: ' + list(INDUSTRIES.map(i => i[1])) + '.', [LINK.industry], ['What’s in Fashion?', 'What’s in Tech?', 'What’s in Travel?']);
 
   for (const [test, title, collection, where, extra] of STYLES)
     if (test.test(q))
-      return say(title + ' is one of our ' + collection + ' styles, mainly for ' + where + '.' + (extra ? ' ' + extra : ''), LINK.content);
+      return say(title + ' is one of our ' + collection + ' styles, mainly for ' + where + '.' + (extra ? ' ' + extra : ''), [LINK.content], [ASK.rates, ASK.industries]);
   for (const [test, name, items] of INDUSTRIES)
     if (test.test(q))
-      return say('Our ' + name + ' collection covers ' + list(items) + '. Open By Industry and tap ' + name.split(' ')[0] + ' to see it.', LINK.industry);
-  if (/styles?|formats?|types? of (content|videos?)/.test(q))
-    return say('We work in 15 content styles across three collections: Commercial, Creative and Signature.', LINK.content);
+      return say('Our ' + name + ' collection covers ' + list(items) + '. Open By Industry and tap ' + name.split(' ')[0] + ' to see it.', [LINK.industry], [ASK.rates, ASK.styles]);
+  if (/styles?|formats?|types? of (content|videos?)|stil/.test(q))
+    return say('We work in 15 content styles across three collections: Commercial, Creative and Signature.', [LINK.content],
+      Object.keys(COLLECTIONS).map(n => 'What’s in the ' + n + ' collection?'));
+  return null;
+}
 
-  return say('That one’s best answered by Martha directly. Email us your question and we’ll get back to you.',
-    ['Email this question', mail('Question from the studio', raw)]);
+/* Typo help: if nothing matched, swap near-misses ("makup", "unboxng") for known words and try once more */
+const VOCAB = ('makeup beauty cosmetics wigs hair fashion clothes outfit accessories jewellery technology gadgets interior '
+  + 'travel hotel restaurant hospitality unboxing tutorial tutorials installation cinematic storytelling luxury comedy relatable '
+  + 'aesthetic carousel carousels slideshow photography vlogs neurodivergent interactive website transformation authentic natural '
+  + 'rates price pricing contact email available availability collaborate collaboration samples portfolio examples '
+  + 'industries industry styles collection collections signature commercial creative problem solution berlin english').split(' ');
+function distance(a, b) {
+  const row = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]; row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const temp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = temp;
+    }
+  }
+  return row[b.length];
+}
+const fixTypos = q => q.replace(/[a-zäöüß]{5,}/g, word => {
+  if (VOCAB.includes(word)) return word;
+  const limit = word.length >= 8 ? 2 : 1;
+  let best = word, bestScore = limit + 1;
+  for (const v of VOCAB) {
+    if (Math.abs(v.length - word.length) > limit) continue;
+    const d = distance(word, v);
+    if (d < bestScore) { best = v; bestScore = d; }
+  }
+  return best;
+});
+
+function reply(raw) {
+  const q = raw.toLowerCase().replace(/[’']/g, "'").trim();
+  return match(q) || match(fixTypos(q)) ||
+    say('That one’s best answered by Martha directly. Email us your question and we’ll get back to you.',
+      [['Email this question', mail('Question from the studio', raw)]], [ASK.create]);
 }
 
 /* ---------- Building the guide ---------- */
@@ -165,6 +208,7 @@ header p{margin:0;font-size:13px;opacity:.8}
 .you{align-self:flex-end;background:#6d0416;color:#fff2d5;border-bottom-right-radius:4px}
 .msg a{display:inline-block;margin-top:8px;margin-right:12px;color:#770e23;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.next{margin-top:-4px}
 .chips button{border:1px solid #bb985f;background:#fff;border-radius:100px;padding:8px 12px;font-size:14px;min-height:40px;text-align:left}
 .chips button:hover{background:#f4e6d0}
 .typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a0707a}
@@ -205,29 +249,38 @@ function bubble(who, text, links = []) {
   log.scrollTop = log.scrollHeight;
   return div;
 }
-function ask(text) {
-  text = text.trim();
-  if (!text) return;
-  bubble('you', text);
-  const answer = reply(text);
-  if (reduced.matches) return bubble('bot', answer.text, answer.links);
-  const dots = bubble('bot typing', '');
-  dots.firstChild.innerHTML = '<span></span><span></span><span></span>';
-  dots.setAttribute('aria-label', 'typing');
-  setTimeout(() => { dots.remove(); bubble('bot', answer.text, answer.links); }, 550);
-}
-function greet() {
-  bubble('bot', 'Hi, we’re Martha’s studio guide. Pick a question or type your own.');
-  const chips = document.createElement('div');
-  chips.className = 'chips';
-  for (const s of starters) {
+function chips(questions) {
+  const row = document.createElement('div');
+  row.className = 'chips';
+  for (const s of questions) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = s;
     b.onclick = () => ask(s);
-    chips.append(b);
+    row.append(b);
   }
-  log.append(chips);
+  log.append(row);
+  log.scrollTop = log.scrollHeight;
+}
+function answer(a) {
+  log.querySelectorAll('.chips.next').forEach(c => c.remove());   // keep only the latest follow-ups
+  bubble('bot', a.text, a.links);
+  if (a.next.length) { chips(a.next); log.lastChild.classList.add('next'); }
+}
+function ask(text) {
+  text = text.trim();
+  if (!text) return;
+  bubble('you', text);
+  const a = reply(text);
+  if (reduced.matches) return answer(a);
+  const dots = bubble('bot typing', '');
+  dots.firstChild.innerHTML = '<span></span><span></span><span></span>';
+  dots.setAttribute('aria-label', 'typing');
+  setTimeout(() => { dots.remove(); answer(a); }, 550);
+}
+function greet() {
+  bubble('bot', 'Hi, we’re Martha’s studio guide. Pick a question or type your own.');
+  chips(starters);
 }
 function open() {
   hideNudge();
@@ -244,13 +297,13 @@ dlg.onclick = e => {               // click on the dimmed backdrop closes it
   if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
 };
 
-/* ---------- The pop-up nudge: once per page per visit ---------- */
+/* ---------- The pop-up nudge: once per visit, on the first page they land on ---------- */
 let hideTimer;
 function hideNudge() { nudge.hidden = true; clearTimeout(hideTimer); }
 $('#nudge p').textContent = nudgeText;
 $('#nudge p').onclick = open;
 $('#nudge button').onclick = hideNudge;
-const seenKey = 'askMartha.nudged.' + page;
+const seenKey = 'askMartha.nudged';
 let seen = false;
 try { seen = sessionStorage.getItem(seenKey); } catch {}
 if (!seen) {
@@ -263,8 +316,15 @@ if (!seen) {
     try { sessionStorage.setItem(seenKey, '1'); } catch {}
     hideTimer = setTimeout(hideNudge, NUDGE_HIDE);
   };
-  setTimeout(tryNudge, NUDGE_DELAY);
+  // On the homepage's first view, cartoon Martha hops into the button first (home-intro.js)
+  if (document.documentElement.dataset.intro === 'playing')
+    document.addEventListener('martha:intro-done', () => setTimeout(tryNudge, 250), {once: true});
+  else setTimeout(tryNudge, NUDGE_DELAY);
 }
+// Little catch-bounce when cartoon Martha lands in the button
+document.addEventListener('martha:intro-done', () => {
+  launch.classList.remove('wave'); void launch.offsetWidth; launch.classList.add('wave');
+});
 
 document.body.append(host);
 if (page === 'content') document.body.style.paddingBottom = '84px'; // keeps the footer links clear of the button
